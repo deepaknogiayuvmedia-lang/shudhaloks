@@ -127,7 +127,7 @@ function renderProductFlight(viewport, comboFlight) {
   const scale = Math.min(1 + zoom * arc, viewportWidth / rotatedWidth, (viewport - top) / rotatedHeight);
   const halfWidth = rotatedWidth * scale / 2;
   const halfHeight = rotatedHeight * scale / 2;
-  const centerX = interpolate(start.x, end.x) + width / 2 + drift * arc + swing * wave;
+  const centerX = interpolate(start.x, end.x) + width / 2 + (heroFlight ? drift * arc + swing * wave : 0);
   const centerY = interpolate(start.y, end.y) + height / 2 - Math.min(lift, viewport * .14) * arc;
   const x = Math.max(halfWidth, Math.min(centerX, viewportWidth - halfWidth)) - width / 2;
   const y = Math.max(top + halfHeight, Math.min(centerY, viewport - halfHeight)) - height / 2;
@@ -141,7 +141,9 @@ function renderProductFlight(viewport, comboFlight) {
     departure.classList.add("is-in-flight");
     landing.classList.add("is-in-flight");
   }
-  const blend = clampProgress((travel - .3) / .4);
+  const blend = heroFlight
+    ? clampProgress((travel - .3) / .4)
+    : clampProgress((travel - .12) / .22);
   const opacity = blend * blend * (3 - 2 * blend);
   floatingFrom.style.opacity = String(1 - opacity);
   floatingTo.style.opacity = String(opacity);

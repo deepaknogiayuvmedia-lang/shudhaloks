@@ -173,9 +173,7 @@ function createComboStory(header, motion) {
       const panel = sunscreen >= .5 ? "sunscreen" : highlights >= .5 ? "highlights" : details >= .5 ? "details" : "overview";
       if (section.dataset.comboPanel !== panel) section.dataset.comboPanel = panel;
 
-      const swap = String(ease(details) - ease(highlights) + ease(sunscreen));
       const arc = String(Math.sin(Math.PI * phaseProgress) ** 2);
-      if (stage.style.getPropertyValue("--detail-swap") !== swap) stage.style.setProperty("--detail-swap", swap);
       if (stage.style.getPropertyValue("--detail-arc") !== arc) stage.style.setProperty("--detail-arc", arc);
       renderSwapEffect(section, stage, phase, phaseProgress);
     });

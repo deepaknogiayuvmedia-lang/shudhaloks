@@ -274,7 +274,6 @@ section[id] { scroll-margin-top: 5.5rem; }
 }
 .combo:first-child { padding-top: 0; }
 .combo:first-child .combo__showcase { align-content: start; }
-.combo:nth-child(even):not(.is-pinned) .combo__showcase { grid-template-areas: "details visual"; }
 .combo:last-child { border-bottom: 0; }
 [data-theme="sun"] { --combo-background: #f5e7bb; }
 [data-theme="rose"] { --tint: #c9dcc2; --combo-background: #e0edd9; }
@@ -473,10 +472,6 @@ section[id] { scroll-margin-top: 5.5rem; }
   align-items: center;
   opacity: calc((1 - var(--detail-arc, 0)) * var(--combo-exit-opacity, 1));
   visibility: var(--combo-exit-visibility, inherit);
-  transform: translate(
-    calc((100% + var(--showcase-gap)) * var(--detail-swap, 0) * -1),
-    calc(-1rem * var(--detail-arc, 0))
-  );
 }
 .combo.is-pinned .combo__panel-controls { display: none; }
 .combo.is-pinned :is(.combo__inner, .combo__details, .combo__highlights, .combo__sunscreen) {
@@ -493,10 +488,6 @@ section[id] { scroll-margin-top: 5.5rem; }
   width: 100%;
   position: relative;
   z-index: 1;
-  transform: translate(
-    calc((100% + var(--showcase-gap)) * var(--detail-swap, 0)),
-    calc(1rem * var(--detail-arc, 0))
-  );
 }
 .combo.is-pinned .combo__photo img { max-block-size: calc(var(--detail-available-height) - 2rem); }
 .combo.is-pinned .combo__showcase[data-swap-effect] .combo__panels > :is(.combo__inner, .combo__details, .combo__highlights, .combo__sunscreen) {
@@ -555,8 +546,8 @@ section[id] { scroll-margin-top: 5.5rem; }
 }
 @keyframes combo-swap-tilt {
   from, to { rotate: 0deg; translate: 0 0; }
-  36% { rotate: -8deg; translate: -.4rem -.35rem; }
-  68% { rotate: 6deg; translate: .4rem .15rem; }
+  36% { rotate: -8deg; translate: 0 -.35rem; }
+  68% { rotate: 6deg; translate: 0 .15rem; }
 }
 @keyframes combo-swap-dissolve {
   from, to { opacity: 1; filter: contrast(1); }
@@ -579,7 +570,6 @@ section[id] { scroll-margin-top: 5.5rem; }
     width: min(100%, 54svh, 34rem);
     padding: 0;
   }
-  .combo:nth-child(even) .combo__visual { justify-self: start; }
   .combo__photo img { height: auto; }
 }
 
@@ -623,7 +613,7 @@ section[id] { scroll-margin-top: 5.5rem; }
 }
 
 @media (max-width: 760px) {
-  .combo__showcase, .combo:nth-child(even):not(.is-pinned) .combo__showcase {
+  .combo__showcase {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "visual" "details";
     min-block-size: calc(100svh - 7rem);
